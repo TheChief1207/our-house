@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our house in 3D</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ocean:#1f2835;--ocean2:#364152;--mist:#f0eee4;--soft:#b9c1cc;--pine:#e0b871;--line:#ffffff24}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--ocean);color:var(--mist);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;white-space:nowrap}
+button:hover{background:#ffffff14}button[aria-pressed=true],button[aria-selected=true]{background:var(--mist);color:var(--ocean);font-weight:600}
+:focus-visible{outline:3px solid var(--pine);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{display:flex;align-items:center;gap:8px 20px;padding:8px 16px;background:var(--ocean);flex-wrap:wrap}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:auto}
+main{position:relative;min-height:0}
+#stage{position:absolute;inset:0;touch-action:none}#stage:focus-visible{outline:2px solid #ffffff55;outline-offset:-2px}#stage canvas{display:block;width:100%;height:100%}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.dock>*{pointer-events:auto;max-width:100%}
+.bar{display:flex;gap:2px;padding:4px;background:#1f2835e8;border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.bar button{flex:none}.sep{width:1px;background:var(--line);margin:8px 6px;flex:none}
+.hint{background:#1f2835d9;padding:6px 14px;border-radius:10px;font-size:14px;text-align:center}
+.tag{position:absolute;left:0;top:0;min-height:0;padding:5px 10px;border-radius:8px;background:#1f2835e0;color:var(--mist);font-size:14px;line-height:1.25;font-weight:600;text-align:center}
+.tag small{display:block;font-size:13px;font-weight:400;color:var(--soft)}.tag:hover{background:var(--pine);color:var(--ocean)}.tag:hover small{color:var(--ocean)}
+#hud{position:absolute;left:12px;top:12px;display:grid;gap:8px;pointer-events:none}.place{background:#1f2835d9;border-radius:10px;padding:8px 14px;justify-self:start}.place b{display:block;font-size:18px;line-height:1.2}.place span{font-size:14px;color:var(--soft)}
+#map{width:200px;height:186px;background:#1f2835d9;border-radius:12px;pointer-events:auto;cursor:pointer}
+#cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fffc;box-shadow:0 0 0 1px #0006}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;background:#1f2835f2;border-radius:14px}
+#lens{display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;flex:none}#lens[hidden]{display:none}#lens input{width:96px;accent-color:var(--pine)}
+.hint{transition:opacity .5s}.hint.gone{opacity:0}
+#model:fullscreen{background:var(--ocean)}
+#pad{position:absolute;left:18px;bottom:140px;width:116px;height:116px;border-radius:50%;background:#1f283599;border:2px solid #ffffff40;touch-action:none}
+#pad i{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:var(--mist)}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:var(--ocean2);text-align:center;padding:24px;z-index:3}
+#load b{font-size:22px}#load div{width:min(320px,70vw);height:6px;border-radius:3px;background:#ffffff26;overflow:hidden}#load div i{display:block;height:100%;width:4%;background:var(--pine);transition:width .3s}
+.page{position:absolute;inset:0;overflow-y:auto;background:var(--ocean)}
+.page>div{max-width:1240px;margin:0 auto;padding:24px 16px 56px}h2{font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.015em}h3{font-size:20px;margin:0 0 8px}
+.page p{max-width:66ch;color:var(--soft);margin:0 0 20px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}figure:first-child{grid-column:1/-1}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--ocean2)}figcaption{padding:8px 0 4px;color:var(--soft);font-size:15px}figcaption b{color:var(--mist)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.cols section{padding:24px}.cols section:first-child{background:var(--mist);color:var(--ocean)}.cols section:last-child{background:var(--ocean2)}
+.cols ul{margin:0 0 24px;padding-left:20px}.cols li{margin:7px 0}
+@media(max-width:720px){h1{font-size:17px}header{padding:6px 10px}.tabs button{padding:0 10px}.shots,.cols{grid-template-columns:minmax(0,1fr)}.dock{align-items:stretch}.hint{align-self:center}.tag{font-size:13px;padding:4px 7px}.tag small{display:none}#map{width:132px;height:123px}.place b{font-size:16px}#lens{display:none!important}.bar{flex-wrap:wrap;justify-content:center;overflow:visible}.bar .sep{display:none}.bar button{padding:0 8px;font-size:15px}#pad{bottom:124px}#b-full{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head><body>
+<div class="app">
+<header><h1>Our house</h1>
+<nav class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-model" aria-selected="true">3D model</button><button role="tab" id="t-photos" aria-selected="false">Photos</button></nav></header>
+<main>
+<div id="model">
+  <div id="stage" tabindex="0" role="application" aria-label="3D model of the house. Drag to look around. In walk mode use the arrow keys or W, A, S, D."></div>
+  <div id="tags" hidden></div>
+  <div id="pad" hidden aria-hidden="true"><i></i></div>
+  <div id="cross" hidden aria-hidden="true"></div>
+  <div id="hud" hidden><div class="place" aria-live="polite"><b id="where">Living</b><span id="size"></span></div><canvas id="map" width="200" height="186" role="img" aria-label="Floor plan showing where you are. Click to jump to a spot."></canvas></div>
+  <div class="dock">
+    <div class="hint" id="hint" aria-live="polite">Drag to orbit, scroll or pinch to zoom</div>
+    <div class="menu" id="rooms" hidden aria-label="Rooms"></div>
+    <div class="bar" aria-label="Views">
+      <button id="v-walk" aria-pressed="true">Walk</button><button id="v-street" aria-pressed="false">Street</button><button id="v-rear" aria-pressed="false">Back deck</button><button id="v-top" aria-pressed="false">Roof off</button>
+      <span class="sep"></span><button id="b-rooms" hidden aria-expanded="false">Rooms</button><button id="b-look" hidden>Mouse look</button><label id="lens" hidden>Lens <input type="range" id="lensr" min="0.6" max="1.45" step="0.01" value="1" aria-label="Lens, from close to wide"></label>
+      <button id="m-day" aria-pressed="true">Morning</button><button id="m-dusk" aria-pressed="false">Dusk</button><button id="x-tree" aria-pressed="true">Tree</button><button id="b-full" hidden>Full screen</button>
+    </div>
+  </div>
+  <div id="load"><b>Building the house</b><div><i id="bar"></i></div><span id="step">Loading the 3D engine</span></div>
+</div>
+<div class="page" id="photos" hidden><div><h2>Photos</h2><p>A few still views of the rooms you can walk through.</p><div class="shots" id="shots"></div></div></div>
+</main></div>
+<script type="module" src="./viewer.js"></script>
+</body></html>
